@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Rani Sa ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+/* Container */
+.container {
+  padding: 25px 18px;
+}
+
+/* Image */
+.slideshow img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid white;
+  object-fit: cover;
+  margin-top: 15px;
+}
+
+/* Title */
+h1 {
+  font-size: 1.7rem;
+  margin: 12px 0;
+}
+
+/* Text */
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* Buttons */
+button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff4e7a;
+  font-size: 1rem;
+}
+
+/* Final */
+.hidden {
+  display: none;
+}
+
+.yes-btn {
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  width: 12px;
+  height: 12px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 5s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before { top: -6px; }
+.heart::after { left: -6px; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="slideshow">
+    <img id="slide" src="images/you.jpg">
+  </div>
+
+  <h1>Rani Sa ❤️</h1>
+
+  <p id="typing"></p>
+
+  <button id="startBtn" onclick="startExperience()">Tap here please 🥺</button>
+
+  <div id="final" class="hidden">
+    <h2>Will you forgive me? 💔</h2>
+    <button class="yes-btn" onclick="forgive()">Yes ❤️</button>
+    <button id="noBtn">No 😒</button>
+  </div>
+
+</div>
+
+<audio id="music" src="music/sorry.mp3"></audio>
+
+<script>
+const text = `Hey Rani sa ❤️
+
+Mujhse sach me bohot badi galti ho gayi...
+Aur main uske liye dil se sorry bol raha hoon.
+
+Main jaanta hoon maine teko hurt kiya...
+Aur shayad tu abhi mujhse naraz hai.
+
+But sach ye hai...
+Tu mere liye bohot important hai.
+
+Main stupid tha... par tere bina sab adhura lagta hai 🥺
+
+Please ek chance de do...
+I promise main sab theek kar dunga.
+
+I miss you... I miss us 💔`;
+
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 35);
+  } else {
+    document.getElementById("final").classList.remove("hidden");
+  }
+}
+
+function startExperience() {
+  document.getElementById("startBtn").style.display = "none";
+  document.getElementById("music").play();
+  typeEffect();
+}
+
+// Slideshow
+const images = ["images/you.jpg", "images/sweta.jpg"];
+let index = 0;
+
+setInterval(() => {
+  index = (index + 1) % images.length;
+  document.getElementById("slide").src = images[index];
+}, 2500);
+
+// Hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 400);
+
+// Buttons
+function forgive() {
+  alert("Thank you Rani sa ❤️ I love you!");
+}
+
+// Mobile NO button move
+const noBtn = document.getElementById("noBtn");
+
+document.addEventListener("touchstart", () => {
+  if (noBtn) {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 70 + "vh";
+  }
+});
+</script>
+
+</body>
+</html>
